@@ -218,3 +218,47 @@ function sortAscending(arr) {
     {
         title: "Розділи (Завдання 9)",
         url: "task9.html",
+        submenu: [
+            { title: "Про меню", url: "task9.html" },
+            { title: "Новини", url: "news.html" },
+            { title: "Контакти", url: "contacts.html" }
+        ]
+    },
+    { title: "Новини", url: "news.html" },
+    { title: "Контакти", url: "contacts.html" }
+];
+
+function buildMenuList(items) {
+    const ul = document.createElement("ul");
+    items.forEach(item =&gt; {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.textContent = item.title;
+        a.href = item.url;
+        li.appendChild(a);
+        if (item.submenu &amp;&amp; item.submenu.length &gt; 0) {
+            li.classList.add("has-submenu");
+            li.appendChild(buildMenuList(item.submenu));
+        }
+        ul.appendChild(li);
+    });
+    return ul;
+}</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab4-task9.jpg" alt="Завдання 9" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task10-4" class="report-section">
+            <h2>Завдання №10 (Вікно авторизації у власному WEB-застосунку)</h2>
+            <p><b>🔗 Жива сторінка:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appWEB-ButsykBogdan-FIOT-2026/" target="_blank">Перейти до ModPlatform (кнопка «Увійти»)</a></p>
+            <p>У власний вебзастосунок додано модальне вікно авторизації з перевіркою коректності email за регулярним виразом та довжини пароля (мінімум 6 символів) без перезавантаження сторінки.</p>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab4-task10.jpg" alt="Завдання 10" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-conclusion-4" class="report-section">
+            <h2>Висновки</h2>
+            <p>У ході виконання лабораторної роботи №4 було опановано базові конструкції мови JavaScript: шаблонні рядки, умовні оператори, конструкцію switch-case, цикли, функції, роботу з одновимірними та двовимірними масивами і їхніми методами (concat, slice, splice, sort). Також реалізовано динамічну генерацію багаторівневого меню на основі DOM API та інтегровано модальне вікно авторизації з клієнтською валідацією у власний вебзастосунок.</p>
+        </div>
+    </main>
+</div>
