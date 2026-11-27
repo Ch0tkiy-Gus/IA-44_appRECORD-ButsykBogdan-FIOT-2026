@@ -1,0 +1,220 @@
+<div class="main-layout">
+    <aside class="left-nav">
+        <a href="#section-info-4">Тема, мета та посилання</a>
+        <a href="#section-task1-4">Завдання 1 (Чверть години)</a>
+        <a href="#section-task2-4">Завдання 2 (День тижня)</a>
+        <a href="#section-task3-4">Завдання 3 (Авторизація User1-3)</a>
+        <a href="#section-task4-4">Завдання 4 (getShippingMessage)</a>
+        <a href="#section-task5-4">Завдання 5 (makeTransaction)</a>
+        <a href="#section-task6-4">Завдання 6 (makeArray)</a>
+        <a href="#section-task7-4">Завдання 7 (Масив, варіант 2)</a>
+        <a href="#section-task8-4">Завдання 8 (Двовимірний масив)</a>
+        <a href="#section-task9-4">Завдання 9 (Динамічне меню)</a>
+        <a href="#section-task10-4">Завдання 10 (Авторизація на сайті)</a>
+        <a href="#section-conclusion-4">Висновки</a>
+    </aside>
+
+    <main class="content" id="main-content">
+        <div id="section-info-4" class="report-section">
+            <h2>Хід роботи</h2>
+            <h3>Тема:</h3>
+            <p>Основи JavaScript у HTML-документі. Шаблонні рядки. Керування порядком обчислень. Масиви. Методи масивів. Функції.</p>
+            <h3>Мета:</h3>
+            <p>Придбати практичні навички роботи з конструкціями мови JS, масивами та функціями у js-сценаріях. Реалізація програм засобами мови JavaScript.</p>
+            <h3>Місце розташування:</h3>
+            <ul>
+                <li><b>Репозиторій власного WEB-застосунку:</b> <a href="https://github.com/Ch0tkiy-Gus/IA-44_appWEB-ButsykBogdan-FIOT-2026" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка власного WEB-застосунку:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appWEB-ButsykBogdan-FIOT-2026/" target="_blank">Перейти</a></li>
+                <li><b>Репозиторій звітного HTML-документу:</b> <a href="https://github.com/Ch0tkiy-Gus/IA-44_appRECORD-ButsykBogdan-FIOT-2026" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка звітного HTML-документу:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appRECORD-ButsykBogdan-FIOT-2026/" target="_blank">Перейти</a></li>
+                <li><b>Репозиторій WEB-застосунку із завданнями (ЛР №4):</b> <a href="https://github.com/Ch0tkiy-Gus/LR_IA-44_Butsyk" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка WEB-застосунку із завданнями (ЛР №4):</b> <a href="https://ch0tkiy-gus.github.io/LR_IA-44_Butsyk/" target="_blank">Перейти</a></li>
+            </ul>
+        </div>
+
+        <div id="section-task1-4" class="report-section">
+            <h2>Завдання №1 (Парні номери — Чверть години)</h2>
+            <p>Запит часу у форматі <code>год:хвил</code> через <code>prompt()</code>, виведення в консоль шаблонним рядком, валідація та визначення чверті години через <code>alert()</code>.</p>
+            <h3>Програмний код:</h3>
+<pre>function runTask1() {
+    const hour = prompt("Введіть час у форматі год:хвил (наприклад, 10:30):");
+    console.log(`Введене значення часу: ${hour}`);
+
+    if (!hour || !/^\d{1,2}:\d{2}$/.test(hour.trim())) {
+        alert("Некоректний формат часу! Використовуйте год:хвил.");
+        return;
+    }
+
+    const [h, m] = hour.trim().split(":").map(Number);
+
+    if (h &lt; 0 || h &gt; 23 || m &lt; 0 || m &gt; 59) {
+        alert("Некоректний час! Години: 0-23, хвилини: 0-59.");
+        return;
+    }
+
+    let quarter;
+    if (m &gt;= 0 &amp;&amp; m &lt; 15) quarter = "Перша чверть години";
+    else if (m &gt;= 15 &amp;&amp; m &lt; 30) quarter = "Друга чверть години";
+    else if (m &gt;= 30 &amp;&amp; m &lt; 45) quarter = "Третя чверть години";
+    else quarter = "Четверта чверть години";
+
+    alert(quarter);
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task1.jpg" alt="Завдання 1" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task2-4" class="report-section">
+            <h2>Завдання №2 (Парні номери — День тижня, switch-case)</h2>
+            <h3>Програмний код:</h3>
+<pre>function runTask2() {
+    const day = prompt("Введіть номер дня тижня (1-7):");
+    let finish;
+
+    switch (day) {
+        case "1": finish = "понеділок"; break;
+        case "2": finish = "вівторок"; break;
+        case "3": finish = "середа"; break;
+        case "4": finish = "четвер"; break;
+        case "5": finish = "п'ятниця"; break;
+        case "6": finish = "субота"; break;
+        case "7": finish = "неділя"; break;
+        default: finish = "Некоректне значення дня тижня";
+    }
+
+    console.log(`Результат (Завдання 2): ${finish}`);
+    alert(finish);
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task2.jpg" alt="Завдання 2" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task3-4" class="report-section">
+            <h2>Завдання №3 (Парні номери — Авторизація User1, User2, User3)</h2>
+            <h3>Програмний код:</h3>
+<pre>function runTask3() {
+    const users = { User1: "1111", User2: "2222", User3: "3333" };
+
+    let login = "";
+    while (!login || login.trim() === "") {
+        login = prompt("Введіть логін (User1, User2 або User3):");
+    }
+
+    login = login.trim();
+    console.log(`Введений логін: ${login}`);
+
+    if (users.hasOwnProperty(login)) {
+        const password = prompt(`Введіть пароль для ${login}:`);
+        if (password === users[login]) alert(`Hello, ${login}`);
+        else alert("Невірний пароль!");
+    } else {
+        alert("I don't know you");
+    }
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task3.jpg" alt="Завдання 3" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task4-4" class="report-section">
+            <h2>Завдання №4 (Парні номери — getShippingMessage)</h2>
+            <h3>Програмний код:</h3>
+<pre>function getShippingMessage(country, price, deliveryFee) {
+    const totalPrice = price + deliveryFee;
+    return `Shipping to ${country} will cost ${totalPrice} credits`;
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task4.jpg" alt="Завдання 4" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task5-4" class="report-section">
+            <h2>Завдання №5 (Парні номери — makeTransaction)</h2>
+            <h3>Програмний код:</h3>
+<pre>function makeTransaction(quantity, pricePerDroid, customerCredits) {
+    const totalPrice = quantity * pricePerDroid;
+    if (totalPrice &gt; customerCredits) {
+        return "Insufficient funds!";
+    }
+    return `You ordered ${quantity} droids worth ${totalPrice} credits!`;
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task5.jpg" alt="Завдання 5" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task6-4" class="report-section">
+            <h2>Завдання №6 (Парні номери — makeArray)</h2>
+            <h3>Програмний код:</h3>
+<pre>function makeArray(firstArray, secondArray, maxLength) {
+    const combined = firstArray.concat(secondArray);
+    if (combined.length &gt; maxLength) {
+        return combined.slice(0, maxLength);
+    }
+    return combined;
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task6.jpg" alt="Завдання 6" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task7-4" class="report-section">
+            <h2>Завдання №7 (Варіант 2 — Обробка та сортування одновимірного масиву)</h2>
+            <h3>Програмний код:</h3>
+<pre>function generateArray(length) {
+    const arr = [];
+    for (let i = 0; i &lt; length; i++) {
+        arr.push(Math.floor(Math.random() * 100) - 20);
+    }
+    return arr;
+}
+
+function analyzeArray(arr) {
+    let evenIndexSum = 0;
+    let maxOdd = -Infinity, maxOddIndex = -1;
+    let minOdd = Infinity, minOddIndex = -1;
+
+    for (let i = 0; i &lt; arr.length; i++) {
+        if (i % 2 === 0) {
+            evenIndexSum += arr[i];
+        } else {
+            if (arr[i] &gt; maxOdd) { maxOdd = arr[i]; maxOddIndex = i; }
+            if (arr[i] &lt; minOdd) { minOdd = arr[i]; minOddIndex = i; }
+        }
+    }
+    return { evenIndexSum, maxOdd, maxOddIndex, minOdd, minOddIndex };
+}
+
+function sortAscending(arr) {
+    return [...arr].sort((a, b) =&gt; a - b);
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task7.jpg" alt="Завдання 7" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task8-4" class="report-section">
+            <h2>Завдання №8 (Парні номери — Двовимірний масив)</h2>
+            <h3>Програмний код:</h3>
+<pre>function runTask8() {
+    const rows = 3, cols = 4, matrix = [];
+    for (let i = 0; i &lt; rows; i++) {
+        const row = [];
+        for (let j = 0; j &lt; cols; j++) {
+            row.push(Math.floor(Math.random() * 41) - 20);
+        }
+        matrix.push(row);
+    }
+
+    const firstElement = matrix[0][0];
+    const lastElement = matrix[rows - 1][cols - 1];
+    matrix[0].splice(2, 0, 25);
+}</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab4-task8.jpg" alt="Завдання 8" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task9-4" class="report-section">
+            <h2>Завдання №9 (Варіант 2 — Динамічне багаторівневе меню)</h2>
+            <p><b>🔗 Жива сторінка:</b> <a href="https://ch0tkiy-gus.github.io/LR_IA-44_Butsyk/task9.html" target="_blank">Переглянути динамічне меню</a></p>
+            <h3>Програмний код (<code>js/menu.js</code>):</h3>
+<pre>const menuItems = [
+    { title: "Головна (Завдання 1-8)", url: "index.html" },
+    {
+        title: "Розділи (Завдання 9)",
+        url: "task9.html",
