@@ -1,0 +1,255 @@
+<div class="main-layout">
+    <aside class="left-nav">
+        <a href="#section-info-6">Тема, мета та посилання</a>
+        <a href="#section-task1-6">Делегування подій (ModPlatform)</a>
+        <a href="#section-task2-6">Завдання 2 (SWAP ME)</a>
+        <a href="#section-task4-6">Завдання 4 (Зменшити / Збільшити)</a>
+        <a href="#section-task6-6">Завдання 6 (Подвоїти)</a>
+        <a href="#section-task7-6">Завдання 7 (ul#categories)</a>
+        <a href="#section-task8-6">Завдання 8 (form.login-form)</a>
+        <a href="#section-task9-6">Завдання 9 (Change color)</a>
+        <a href="#section-task10-6">Завдання 10 (Create / Destroy)</a>
+        <a href="#section-conclusion-6">Висновки</a>
+    </aside>
+
+    <main class="content" id="main-content">
+        <div id="section-info-6" class="report-section">
+            <h2>Хід роботи (ЛР №6)</h2>
+            <h3>Тема:</h3>
+            <p>Прототипи. Класи. Об'єктна модель документа (DOM). Події. Об'єкт події. Делегування подій.</p>
+            <h3>Мета:</h3>
+            <p>Придбати практичні навички роботи з DOM, подіями та делегуванням подій.</p>
+            <h3>Місце розташування та файли:</h3>
+            <ul>
+                <li><b>Репозиторій власного WEB-застосунку:</b> <a href="https://github.com/Ch0tkiy-Gus/IA-44_appWEB-ButsykBogdan-FIOT-2026" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка власного WEB-застосунку:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appWEB-ButsykBogdan-FIOT-2026/" target="_blank">Перейти</a> (файли: <code>index.html</code>, <code>style.css</code>)</li>
+                <li><b>Репозиторій звітного HTML-документу:</b> <a href="https://github.com/Ch0tkiy-Gus/IA-44_appRECORD-ButsykBogdan-FIOT-2026" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка звітного HTML-документу:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appRECORD-ButsykBogdan-FIOT-2026/" target="_blank">Перейти</a> (файл: <code>lab6.html</code>)</li>
+                <li><b>Репозиторій WEB-застосунку із завданнями (ЛР №6):</b> <a href="https://github.com/Ch0tkiy-Gus/LR_IA-44_Butsyk" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка WEB-застосунку із завданнями (ЛР №6):</b> <a href="https://ch0tkiy-gus.github.io/LR_IA-44_Butsyk/lab6.html" target="_blank">Перейти</a> (файли: <code>lab6.html</code>, <code>style.css</code>, <code>js/lesson-6.js</code>)</li>
+            </ul>
+        </div>
+
+        <div id="section-task1-6" class="report-section">
+            <h2>Делегування подій у власному WEB-застосунку (ModPlatform)</h2>
+            <p><b>Умова:</b> У власному WEB-застосунку створити програмний код делегування подій: при виборі елемента в колекції елементів повинне відкритись модальне вікно, яке міститиме опис цього елемента.</p>
+            <p><b>Файли:</b> <code>index.html</code>, <code>style.css</code></p>
+            <h3>Програмний код:</h3>
+<pre>modList.addEventListener('click', (event) =&gt; {
+    const card = event.target.closest('.mod-item');
+    if (!card) return;
+
+    const modId = Number(card.dataset.id);
+    const mod = modsData.find(item =&gt; item.id === modId);
+    if (!mod) return;
+
+    modModalTitle.textContent = mod.title;
+    modModalCategory.textContent = `Категорія: ${mod.category}`;
+    modModalImg.src = mod.image;
+    modModalImg.alt = mod.title;
+    modModalDesc.textContent = mod.description;
+    modModalSpecs.innerHTML = `
+        &lt;tr&gt;&lt;td&gt;Версія моду&lt;/td&gt;&lt;td&gt;${mod.version}&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Підтримувана гра&lt;/td&gt;&lt;td&gt;${mod.game}&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Розмір файлу&lt;/td&gt;&lt;td&gt;${mod.size}&lt;/td&gt;&lt;/tr&gt;
+    `;
+
+    modModal.classList.add('open');
+});</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab6-modplatform.jpg" alt="Делегування подій ModPlatform" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task2-6" class="report-section">
+            <h2>Завдання №2 (Парний варіант — SWAP ME)</h2>
+            <p><b>Умова:</b> Після натискання кнопки "SWAP ME" здійснюється обмін вмістом між двома інпутами.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>const swapBtn = document.getElementById("swap-btn");
+const leftInput = document.getElementById("left-swap-input");
+const rightInput = document.getElementById("right-swap-input");
+
+swapBtn.addEventListener("click", () =&gt; {
+    const temp = leftInput.value;
+    leftInput.value = rightInput.value;
+    rightInput.value = temp;
+});</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab6-task2.jpg" alt="Завдання 2 SWAP ME" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task4-6" class="report-section">
+            <h2>Завдання №4 (Парний варіант — Зменшити / Збільшити)</h2>
+            <p><b>Умова:</b> Кнопка "Зменшити" робить квадрат менше на 15 пікселів, а кнопка "Збільшити" — більше на 15 пікселів.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>const box = document.getElementById("box");
+const decreaseBtn = document.getElementById("decrease-btn");
+const increaseBtn = document.getElementById("increase-btn");
+
+let boxSize = 60;
+
+decreaseBtn.addEventListener("click", () =&gt; {
+    if (boxSize &gt; 15) {
+        boxSize -= 15;
+        box.style.width = `${boxSize}px`;
+        box.style.height = `${boxSize}px`;
+    }
+});
+
+increaseBtn.addEventListener("click", () =&gt; {
+    boxSize += 15;
+    box.style.width = `${boxSize}px`;
+    box.style.height = `${boxSize}px`;
+});</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab6-task4.jpg" alt="Завдання 4 Зменшити Збільшити" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task6-6" class="report-section">
+            <h2>Завдання №6 (Парний варіант — Подвоїти)</h2>
+            <p><b>Умова:</b> Натиснувши кнопку "Подвоїти", збільшити значення у кожному елементі списку у 2 рази.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>const doubleBtn = document.getElementById("double-btn");
+const listItems = document.querySelectorAll(".listItem");
+
+doubleBtn.addEventListener("click", () =&gt; {
+    listItems.forEach(item =&gt; {
+        item.textContent = Number(item.textContent) * 2;
+    });
+});</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab6-task6.jpg" alt="Завдання 6 Подвоїти" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task7-6" class="report-section">
+            <h2>Завдання №7 (ul#categories)</h2>
+            <p><b>Умова:</b> Порахувати і вивести в консоль кількість категорій в <code>ul#categories</code>, а для кожного <code>li.item</code> вивести текст заголовку <code>&lt;h2&gt;</code> і кількість вкладених <code>&lt;li&gt;</code> за допомогою <code>forEach()</code>.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>const categoriesItems = document.querySelectorAll("#categories .item");
+const runTask7Btn = document.getElementById("run-task7-btn");
+
+function analyzeCategories() {
+    console.log(`Number of categories: ${categoriesItems.length}`);
+    categoriesItems.forEach(item =&gt; {
+        const title = item.querySelector("h2").textContent;
+        const elementsCount = item.querySelectorAll("ul li").length;
+        console.log(`Category: ${title}`);
+        console.log(`Elements: ${elementsCount}`);
+    });
+}
+
+runTask7Btn.addEventListener("click", analyzeCategories);</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab6-task7.jpg" alt="Завдання 7 Категорії" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task8-6" class="report-section">
+            <h2>Завдання №8 (form.login-form)</h2>
+            <p><b>Умова:</b> Обробка форми логіна за подією <code>submit</code> без перезавантаження сторінки, JS-валідація порожніх полів із <code>alert</code>, збір даних через <code>elements</code>, вивід об'єкта у консоль та очищення форми методом <code>reset()</code>.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>const loginForm = document.querySelector(".login-form");
+
+loginForm.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+
+    const { email, password } = event.currentTarget.elements;
+    const emailValue = email.value.trim();
+    const passwordValue = password.value.trim();
+
+    if (!emailValue || !passwordValue) {
+        alert("All form fields must be filled in");
+        return;
+    }
+
+    const formData = {
+        email: emailValue,
+        password: passwordValue
+    };
+
+    console.log("Login form data:", formData);
+    event.currentTarget.reset();
+});</pre>
+            <h3>Результат виконання (Console):</h3>
+            <img src="image/lab6-task8.jpg" alt="Завдання 8 Форма логіна" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task9-6" class="report-section">
+            <h2>Завдання №9 (Change color)</h2>
+            <p><b>Умова:</b> Змінювати колір фону елемента <code>&lt;body&gt;</code> через інлайн-стиль по кліку на <code>button.change-color</code> і виводити це значення у <code>span.color</code> за допомогою <code>getRandomHexColor()</code>.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>function getRandomHexColor() {
+    return `#${Math.floor(Math.random() * 16777215)
+        .toString(16)
+        .padStart(6, "0")}`;
+}
+
+const changeColorBtn = document.querySelector(".change-color");
+const colorSpan = document.querySelector(".color");
+
+changeColorBtn.addEventListener("click", () =&gt; {
+    const newColor = getRandomHexColor();
+    document.body.style.backgroundColor = newColor;
+    colorSpan.textContent = newColor;
+});</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab6-task9.jpg" alt="Завдання 9 Зміна кольору" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-task10-6" class="report-section">
+            <h2>Завдання №10 (Create / Destroy boxes)</h2>
+            <p><b>Умова:</b> Реалізувати функції <code>createBoxes(amount)</code> (перший елемент 30×30px, кожен наступний +10px, випадковий фон) та <code>destroyBoxes()</code> для очищення <code>div#boxes</code> із валідацією числа від 1 до 100.</p>
+            <p><b>Файли:</b> <code>lab6.html</code>, <code>js/lesson-6.js</code></p>
+            <h3>Програмний код:</h3>
+<pre>const controlsInput = document.querySelector("#controls input");
+const createBtn = document.querySelector("[data-create]");
+const destroyBtn = document.querySelector("[data-destroy]");
+const boxesContainer = document.getElementById("boxes");
+
+function createBoxes(amount) {
+    boxesContainer.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    let size = 30;
+
+    for (let i = 0; i &lt; amount; i++) {
+        const div = document.createElement("div");
+        div.style.width = `${size}px`;
+        div.style.height = `${size}px`;
+        div.style.backgroundColor = getRandomHexColor();
+        div.style.borderRadius = "4px";
+        fragment.appendChild(div);
+        size += 10;
+    }
+
+    boxesContainer.appendChild(fragment);
+}
+
+function destroyBoxes() {
+    boxesContainer.innerHTML = "";
+}
+
+createBtn.addEventListener("click", () =&gt; {
+    const amount = Number(controlsInput.value);
+    if (amount &gt;= 1 &amp;&amp; amount &lt;= 100 &amp;&amp; Number.isInteger(amount)) {
+        createBoxes(amount);
+        controlsInput.value = "";
+    } else {
+        alert("Введіть ціле число від 1 до 100 включно!");
+    }
+});
+
+destroyBtn.addEventListener("click", destroyBoxes);</pre>
+            <h3>Результат виконання:</h3>
+            <img src="image/lab6-task10.jpg" alt="Завдання 10 Колекція елементів" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-conclusion-6" class="report-section">
+            <h2>Висновки</h2>
+            <p>У ході виконання лабораторної роботи №6 було закріплено практичні навички роботи з об'єктною моделлю документа (DOM), обробкою подій (click, submit, keydown), об'єктом події та делегуванням подій. У власний вебзастосунок ModPlatform інтегровано делегування подій для відкриття модального вікна з детальним описом обраної модифікації через один спільний слухач на контейнері списку. Також реалізовано всі завдання парного варіанта (2, 4, 6, 7, 8, 9, 10) із використанням методів навігації по DOM, валідації форм, динамічної зміни стилів та генерації елементів через DocumentFragment.</p>
+        </div>
+    </main>
+</div>
