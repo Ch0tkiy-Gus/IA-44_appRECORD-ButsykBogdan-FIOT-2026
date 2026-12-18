@@ -1,0 +1,205 @@
+<div class="main-layout">
+    <aside class="left-nav">
+        <a href="#section-info-7">Тема, мета та посилання</a>
+        <a href="#section-cart-pagination-7">Кошик та пагінація (ModPlatform)</a>
+        <a href="#section-gallery-7">Завдання 1 (Галерея та basicLightbox)</a>
+        <a href="#section-form-7">Завдання 2 (Форма та LocalStorage)</a>
+        <a href="#section-conclusion-7">Висновки</a>
+    </aside>
+
+    <main class="content" id="main-content">
+        <div id="section-info-7" class="report-section">
+            <h2>Хід роботи (ЛР №7)</h2>
+            <h3>Тема:</h3>
+            <p>Web-сховище. Web Storage API. Модульність коду. Node.js. JSON. Асинхронність. Проміси. HTTP-запити. REST API. AJAX. Крос-доменні запити. Пагінація. CRUD.</p>
+            <h3>Мета:</h3>
+            <p>Придбати практичні навички створення модального вікна за допомогою бібліотеки <code>basicLightbox</code>; повторити процес створення макету галереї довільних зображень; закріпити навички роботи з делегуванням подій, <code>localStorage</code>, кошиком та пагінацією.</p>
+            <h3>Місце розташування та файли:</h3>
+            <ul>
+                <li><b>Репозиторій власного WEB-застосунку (ModPlatform):</b> <a href="https://github.com/Ch0tkiy-Gus/IA-44_appWEB-ButsykBogdan-FIOT-2026" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка власного WEB-застосунку:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appWEB-ButsykBogdan-FIOT-2026/" target="_blank">Перейти</a> (файли: <code>index.html</code>, <code>style.css</code>)</li>
+                <li><b>Репозиторій звітного HTML-документу:</b> <a href="https://github.com/Ch0tkiy-Gus/IA-44_appRECORD-ButsykBogdan-FIOT-2026" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка звітного HTML-документу:</b> <a href="https://ch0tkiy-gus.github.io/IA-44_appRECORD-ButsykBogdan-FIOT-2026/" target="_blank">Перейти</a> (файл: <code>lab7.html</code>)</li>
+                <li><b>Репозиторій ЛР №7 (галерея та форма):</b> <a href="https://github.com/Ch0tkiy-Gus/LR7_IA-44_Butsyk" target="_blank">Перейти</a></li>
+                <li><b>Жива сторінка галереї (Завдання №1):</b> <a href="https://ch0tkiy-gus.github.io/LR7_IA-44_Butsyk/" target="_blank">Перейти</a> (файли: <code>index.html</code>, <code>style.css</code>, <code>gallery.js</code>)</li>
+                <li><b>Жива сторінка форми (Завдання №2):</b> <a href="https://ch0tkiy-gus.github.io/LR7_IA-44_Butsyk/2-form.html" target="_blank">Перейти</a> (файли: <code>2-form.html</code>, <code>2-form.js</code>)</li>
+            </ul>
+        </div>
+
+        <div id="section-cart-pagination-7" class="report-section">
+            <h2>Кошик та пагінація у власному WEB-застосунку (ModPlatform)</h2>
+            <p><b>Умова:</b> У власному вебзастосунку створити кошик (із збереженням у <code>localStorage</code>) та виконати пагінацію каталогу на визначену кількість елементів (по 3 модифікації на сторінку).</p>
+            <p><b>Файли:</b> <code>index.html</code>, <code>style.css</code></p>
+            <h3>Програмний код (пагінація та кошик):</h3>
+<pre>const ITEMS_PER_PAGE = 3;
+let currentPage = 1;
+
+function renderCatalog() {
+    const totalPages = Math.ceil(modsData.length / ITEMS_PER_PAGE);
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const pageItems = modsData.slice(start, start + ITEMS_PER_PAGE);
+
+    modList.innerHTML = pageItems.map(mod =&gt; `
+        &lt;article class="mod-item" data-id="${mod.id}"&gt;
+            &lt;div&gt;
+                &lt;h3 class="mod-title"&gt;${mod.title}&lt;/h3&gt;
+                &lt;span class="mod-category"&gt;Категорія: ${mod.category} • ${mod.game}&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class="mod-item-actions"&gt;
+                &lt;button type="button" class="add-cart-btn" data-add-id="${mod.id}"&gt;У кошик&lt;/button&gt;
+                &lt;span class="mod-item-btn"&gt;Детальніше&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+    `).join('');
+
+    let paginationHTML = `
+        &lt;button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}&gt;←&lt;/button&gt;
+    `;
+    for (let i = 1; i &lt;= totalPages; i++) {
+        paginationHTML += `
+            &lt;button type="button" class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}"&gt;${i}&lt;/button&gt;
+        `;
+    }
+    paginationHTML += `
+        &lt;button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}&gt;→&lt;/button&gt;
+    `;
+    paginationContainer.innerHTML = paginationHTML;
+}
+
+const CART_KEY = 'modplatform-cart';
+let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+
+function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    cartCountSpan.textContent = cart.length;
+    cartTotalCountSpan.textContent = cart.length;
+}
+
+function addToCart(modId) {
+    const mod = modsData.find(item =&gt; item.id === modId);
+    if (!mod) return;
+
+    if (cart.some(item =&gt; item.id === modId)) {
+        alert(`Мод "${mod.title}" уже є у вашому кошику!`);
+        return;
+    }
+
+    cart.push(mod);
+    saveCart();
+}</pre>
+            <h3>Результат виконання (Пагінація):</h3>
+            <img src="image/lab7-pagination.jpg" alt="Пагінація у ModPlatform" style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 1rem;">
+            <h3>Результат виконання (Кошик):</h3>
+            <img src="image/lab7-cart.jpg" alt="Кошик у ModPlatform" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-gallery-7" class="report-section">
+            <h2>Завдання №1 — Галерея зображень та basicLightbox</h2>
+            <p><b>Умова:</b> Створити окремий репозиторій, динамічно згенерувати розмітку галереї з масиву об'єктів <code>images</code> всередині <code>ul.gallery</code>, реалізувати делегування подій та відкриття великого зображення у модальному вікні через CDN-бібліотеку <code>basicLightbox</code>.</p>
+            <p><b>Файли:</b> <code>index.html</code>, <code>style.css</code>, <code>gallery.js</code></p>
+            <h3>Програмний код (<code>gallery.js</code>):</h3>
+<pre>const galleryList = document.querySelector('.gallery');
+
+const galleryMarkup = images
+    .map(({ preview, original, description }) =&gt; `
+        &lt;li class="gallery-item"&gt;
+            &lt;a class="gallery-link" href="${original}"&gt;
+                &lt;img
+                    class="gallery-image"
+                    src="${preview}"
+                    data-source="${original}"
+                    alt="${description}"
+                /&gt;
+            &lt;/a&gt;
+        &lt;/li&gt;
+    `)
+    .join('');
+
+galleryList.innerHTML = galleryMarkup;
+
+galleryList.addEventListener('click', (event) =&gt; {
+    event.preventDefault();
+
+    const img = event.target.closest('.gallery-image');
+    if (!img) return;
+
+    const largeImageUrl = img.dataset.source;
+    console.log('Original image URL:', largeImageUrl);
+
+    const instance = basicLightbox.create(`
+        &lt;img src="${largeImageUrl}" alt="${img.alt}" style="max-width: 90vw; max-height: 90vh; border-radius: 6px;"&gt;
+    `);
+
+    instance.show();
+});</pre>
+            <h3>Результат виконання (Галерея):</h3>
+            <img src="image/lab7-gallery.jpg" alt="Галерея зображень 3x2" style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 1rem;">
+            <h3>Результат виконання (Модальне вікно basicLightbox):</h3>
+            <img src="image/lab7-lightbox.jpg" alt="Модальне вікно basicLightbox" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-form-7" class="report-section">
+            <h2>Завдання №2 — Форма зворотного зв'язку (LocalStorage)</h2>
+            <p><b>Умова:</b> У файлах <code>2-form.html</code> та <code>2-form.js</code> реалізувати форму зворотного зв'язку з делегуванням події <code>input</code> для збереження введених даних (без пробілів по краях) у <code>localStorage</code> під ключем <code>"feedback-form-state"</code>, відновленням полів після оновлення сторінки та валідацією при <code>submit</code>.</p>
+            <p><b>Файли:</b> <code>2-form.html</code>, <code>2-form.js</code></p>
+            <h3>Програмний код (<code>2-form.js</code>):</h3>
+<pre>const STORAGE_KEY = 'feedback-form-state';
+
+const formData = {
+    email: '',
+    message: '',
+};
+
+const form = document.querySelector('.feedback-form');
+const emailInput = form.elements.email;
+const messageInput = form.elements.message;
+
+const savedData = localStorage.getItem(STORAGE_KEY);
+if (savedData) {
+    try {
+        const parsedData = JSON.parse(savedData);
+        formData.email = parsedData.email ?? '';
+        formData.message = parsedData.message ?? '';
+
+        emailInput.value = formData.email;
+        messageInput.value = formData.message;
+    } catch (error) {
+        console.error('Помилка читання localStorage:', error);
+    }
+}
+
+form.addEventListener('input', (event) =&gt; {
+    const { name, value } = event.target;
+    if (name !== 'email' &amp;&amp; name !== 'message') return;
+
+    formData[name] = value.trim();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+});
+
+form.addEventListener('submit', (event) =&gt; {
+    event.preventDefault();
+
+    if (!formData.email || !formData.message) {
+        alert('Fill please all fields');
+        return;
+    }
+
+    console.log(formData);
+
+    localStorage.removeItem(STORAGE_KEY);
+    formData.email = '';
+    formData.message = '';
+    form.reset();
+});</pre>
+            <h3>Результат виконання (LocalStorage у DevTools):</h3>
+            <img src="image/lab7-form-storage.jpg" alt="Форма та LocalStorage" style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 1rem;">
+            <h3>Результат виконання (Console після Submit):</h3>
+            <img src="image/lab7-form-console.jpg" alt="Форма та Console після submit" style="max-width: 100%; border: 1px solid #ccc;">
+        </div>
+
+        <div id="section-conclusion-7" class="report-section">
+            <h2>Висновки</h2>
+            <p>У ході виконання лабораторної роботи №7 було набуто практичних навичок роботи з Web Storage API (<code>localStorage</code>), бібліотекою модальних вікон <code>basicLightbox</code>, делегуванням подій, кошиком і пагінацією. У власний вебзастосунок <code>ModPlatform</code> інтегровано кошик зі збереженням стану в <code>localStorage</code> та пагінацію каталогу по 3 елементи на сторінку. В окремому репозиторії <code>LR7_IA-44_Butsyk</code> реалізовано динамічну галерею зображень із відкриттям повнорозмірних фото в модальному вікні та форму зворотного зв'язку з автозбереженням полів у <code>localStorage</code>, валідацією порожніх полів і повним очищенням сховища після успішного відправлення.</p>
+        </div>
+    </main>
+</div>
